@@ -1,0 +1,49 @@
+{% extends 'biblioteca/base.html' %}
+{% block titulo %}Gestionar reservas{% endblock %}
+{% block contenido %}
+<h4 class="mb-3">Gestionar reservas</h4>
+
+<div class="card">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table compact align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>#</th><th>Usuario</th><th>Libro</th>
+            <th>Fecha reserva</th><th>Fecha recogida</th><th>Estado</th>
+            <th class="text-end">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in reservas %}
+            <tr>
+              <td>{{ r.id }}</td>
+              <td>{{ r.usuario.nombre }}<br><small class="text-muted">{{ r.usuario.get_tipo_display }}</small></td>
+              <td>{{ r.libro.titulo }}<br><small class="text-muted">{{ r.libro.autor }}</small></td>
+              <td>{{ r.fecha_reserva|date:"d/m/Y H:i" }}</td>
+              <td>{{ r.fecha_recogida|date:"d/m/Y" }}</td>
+              <td><span class="badge badge-state-{{ r.estado }}">{{ r.get_estado_display }}</span></td>
+              <td class="text-end">
+                {% if r.estado == 'PENDIENTE' %}
+                  <form method="post" action="{% url 'biblioteca:aprobar_reserva' r.id %}" class="d-inline">
+                    {% csrf_token %}
+                    <button class="btn btn-sm btn-success" type="submit"><i class="bi bi-check2"></i> Aprobar</button>
+                  </form>
+                  <form method="post" action="{% url 'biblioteca:rechazar_reserva' r.id %}" class="d-inline">
+                    {% csrf_token %}
+                    <button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-x"></i> Rechazar</button>
+                  </form>
+                {% else %}
+                  <span class="text-muted">—</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="7" class="text-center text-muted">Sin reservas registradas.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

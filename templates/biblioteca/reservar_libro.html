@@ -1,0 +1,32 @@
+{% extends 'biblioteca/base.html' %}
+{% block titulo %}Reservar libro{% endblock %}
+{% block contenido %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Reservar libro</h5>
+        <dl class="row">
+          <dt class="col-sm-3">Título</dt><dd class="col-sm-9">{{ libro.titulo }}</dd>
+          <dt class="col-sm-3">Autor</dt><dd class="col-sm-9">{{ libro.autor }}</dd>
+          <dt class="col-sm-3">Estado</dt>
+          <dd class="col-sm-9"><span class="badge bg-success">{{ libro.get_estado_disponibilidad_display }}</span></dd>
+        </dl>
+        <hr>
+        <form method="post">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label">{{ form.fecha_recogida.label }}</label>
+            {{ form.fecha_recogida }}
+            {% for e in form.fecha_recogida.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+          </div>
+          <button class="btn btn-primary" type="submit">
+            <i class="bi bi-bookmark-check"></i> Confirmar reserva
+          </button>
+          <a href="{% url 'biblioteca:detalle_libro' libro.id %}" class="btn btn-link">Cancelar</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'biblioteca/base.html' %}
+{% block titulo %}Buscar libros{% endblock %}
+{% block contenido %}
+<div class="card mb-3">
+  <div class="card-body">
+    <h5 class="mb-3"><i class="bi bi-search"></i> Buscar libro</h5>
+    <form method="get" class="row g-2">
+      <div class="col-md-7">{{ form.termino }}</div>
+      <div class="col-md-3">{{ form.categoria }}</div>
+      <div class="col-md-2 d-grid">
+        <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i> Buscar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h6 class="mb-0">Resultados</h6>
+      <span class="text-muted small">{{ total }} libro{{ total|pluralize }}</span>
+    </div>
+    <div class="table-responsive">
+      <table class="table compact align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>ISBN</th>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Categoría</th>
+            <th>Disponibilidad</th>
+            <th class="text-end">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for libro in libros %}
+            <tr>
+              <td><small>{{ libro.isbn }}</small></td>
+              <td><strong>{{ libro.titulo }}</strong></td>
+              <td>{{ libro.autor }}</td>
+              <td>{{ libro.categoria }}</td>
+              <td>
+                {% if libro.disponible %}
+                  <span class="badge bg-success">Disponible</span>
+                {% else %}
+                  <span class="badge bg-secondary">{{ libro.get_estado_disponibilidad_display }}</span>
+                {% endif %}
+              </td>
+              <td class="text-end">
+                <a href="{% url 'biblioteca:detalle_libro' libro.id %}" class="btn btn-sm btn-outline-secondary">Ver</a>
+                {% if libro.disponible %}
+                  <a href="{% url 'biblioteca:reservar_libro' libro.id %}" class="btn btn-sm btn-primary">Reservar</a>
+                {% endif %}
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="6" class="text-center text-muted">Sin resultados.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

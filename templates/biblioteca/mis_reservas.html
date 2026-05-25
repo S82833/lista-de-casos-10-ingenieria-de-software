@@ -1,0 +1,56 @@
+{% extends 'biblioteca/base.html' %}
+{% block titulo %}Mis reservas{% endblock %}
+{% block contenido %}
+<div class="card">
+  <div class="card-header bg-white">
+    <ul class="nav nav-tabs card-header-tabs">
+      <li class="nav-item"><a class="nav-link active" href="#">Mis Reservas</a></li>
+      <li class="nav-item"><a class="nav-link" href="{% url 'biblioteca:buscar_libro' %}">Nueva Reserva</a></li>
+    </ul>
+  </div>
+  <div class="card-body">
+    <h6 class="mb-3">Listado de reservas</h6>
+    <div class="table-responsive">
+      <table class="table compact">
+        <thead class="table-light">
+          <tr>
+            <th>#</th>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Fecha de reserva</th>
+            <th>Fecha de recogida</th>
+            <th>Estado</th>
+            <th class="text-end">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in reservas %}
+            <tr>
+              <td>{{ r.id }}</td>
+              <td><strong>{{ r.libro.titulo }}</strong></td>
+              <td>{{ r.libro.autor }}</td>
+              <td>{{ r.fecha_reserva|date:"d/m/Y" }}</td>
+              <td>{{ r.fecha_recogida|date:"d/m/Y" }}</td>
+              <td><span class="badge badge-state-{{ r.estado }}">{{ r.get_estado_display }}</span></td>
+              <td class="text-end">
+                {% if r.estado == 'PENDIENTE' or r.estado == 'APROBADA' %}
+                  <form method="post" action="{% url 'biblioteca:cancelar_reserva' r.id %}" class="d-inline"
+                        onsubmit="return confirm('¿Cancelar esta reserva?');">
+                    {% csrf_token %}
+                    <button class="btn btn-sm btn-outline-danger" type="submit">Cancelar</button>
+                  </form>
+                {% else %}
+                  <span class="text-muted">—</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="7" class="text-center text-muted">Aún no tienes reservas.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="text-muted small mb-0">Nota: las reservas activas se mantendrán por 48 horas.</p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends 'biblioteca/base.html' %}
+{% block titulo %}Administración{% endblock %}
+{% block contenido %}
+<div class="row">
+  <aside class="col-md-3">
+    <div class="list-group">
+      <a href="{% url 'biblioteca:admin_panel' %}" class="list-group-item active"><i class="bi bi-grid"></i> Resumen</a>
+      <a href="{% url 'biblioteca:inventario' %}" class="list-group-item"><i class="bi bi-box-seam"></i> Inventario</a>
+      <a href="{% url 'biblioteca:gestionar_reservas' %}" class="list-group-item"><i class="bi bi-list-check"></i> Gestionar reservas</a>
+      <a href="{% url 'biblioteca:reportes' %}" class="list-group-item"><i class="bi bi-bar-chart"></i> Reportes</a>
+      <a href="/admin/" class="list-group-item"><i class="bi bi-people"></i> Usuarios (Django admin)</a>
+    </div>
+  </aside>
+  <section class="col-md-9">
+    <h5 class="mb-3">Panel de Administración</h5>
+    <div class="row g-3">
+      <div class="col-md-3">
+        <div class="card card-stat"><div class="card-body">
+          <small class="text-muted">Libros</small>
+          <h3 class="mb-0">{{ stats.total_libros }}</h3>
+        </div></div>
+      </div>
+      <div class="col-md-3">
+        <div class="card card-stat"><div class="card-body">
+          <small class="text-muted">Reservas pendientes</small>
+          <h3 class="mb-0">{{ stats.reservas_pendientes }}</h3>
+        </div></div>
+      </div>
+      <div class="col-md-3">
+        <div class="card card-stat"><div class="card-body">
+          <small class="text-muted">Reservas aprobadas</small>
+          <h3 class="mb-0">{{ stats.reservas_aprobadas }}</h3>
+        </div></div>
+      </div>
+      <div class="col-md-3">
+        <div class="card card-stat"><div class="card-body">
+          <small class="text-muted">Usuarios activos</small>
+          <h3 class="mb-0">{{ stats.usuarios_activos }}</h3>
+        </div></div>
+      </div>
+    </div>
+    <h6 class="mt-4 mb-2">Acceso a Reportes</h6>
+    <div class="row g-3">
+      <div class="col-md-3">
+        <a class="card text-decoration-none text-dark" href="{% url 'biblioteca:reportes' %}?tipo=LIBROS_MAS_PRESTADOS">
+          <div class="card-body text-center">Libros más Prestados</div>
+        </a>
+      </div>
+      <div class="col-md-3">
+        <a class="card text-decoration-none text-dark" href="{% url 'biblioteca:reportes' %}?tipo=RESERVAS_POR_MES">
+          <div class="card-body text-center">Reservas por Mes</div>
+        </a>
+      </div>
+      <div class="col-md-3">
+        <a class="card text-decoration-none text-dark" href="{% url 'biblioteca:reportes' %}?tipo=USUARIOS_ACTIVOS">
+          <div class="card-body text-center">Usuarios Activos</div>
+        </a>
+      </div>
+      <div class="col-md-3">
+        <a class="card text-decoration-none text-dark" href="{% url 'biblioteca:reportes' %}?tipo=INVENTARIO_GENERAL">
+          <div class="card-body text-center">Inventario General</div>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

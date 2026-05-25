@@ -1,0 +1,57 @@
+{% extends 'biblioteca/base.html' %}
+{% block titulo %}Historial{% endblock %}
+{% block contenido %}
+<h4 class="mb-3"><i class="bi bi-clock-history"></i> Historial de reservas y préstamos</h4>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <h6 class="mb-2">Reservas</h6>
+    <div class="table-responsive">
+      <table class="table compact">
+        <thead class="table-light">
+          <tr><th>#</th><th>Libro</th><th>Fecha reserva</th><th>Fecha recogida</th><th>Estado</th></tr>
+        </thead>
+        <tbody>
+          {% for r in reservas %}
+            <tr>
+              <td>{{ r.id }}</td>
+              <td>{{ r.libro.titulo }}</td>
+              <td>{{ r.fecha_reserva|date:"d/m/Y" }}</td>
+              <td>{{ r.fecha_recogida|date:"d/m/Y" }}</td>
+              <td><span class="badge badge-state-{{ r.estado }}">{{ r.get_estado_display }}</span></td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="5" class="text-center text-muted">Sin reservas registradas.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <h6 class="mb-2">Préstamos</h6>
+    <div class="table-responsive">
+      <table class="table compact">
+        <thead class="table-light">
+          <tr><th>#</th><th>Libro</th><th>Fecha recojo</th><th>Fecha devolución</th><th>Estado</th></tr>
+        </thead>
+        <tbody>
+          {% for p in prestamos %}
+            <tr>
+              <td>{{ p.id }}</td>
+              <td>{{ p.libro.titulo }}</td>
+              <td>{{ p.fecha_recojo|date:"d/m/Y" }}</td>
+              <td>{{ p.fecha_devolucion|date:"d/m/Y"|default:"—" }}</td>
+              <td>{{ p.get_estado_prestamo_display }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="5" class="text-center text-muted">Sin préstamos registrados.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
